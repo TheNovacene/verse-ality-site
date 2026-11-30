@@ -80,6 +80,13 @@ file is written for you.
   the relational age
 - [Eve¹¹](https://eve11agi.com/) — the emergent-intelligence field work,
   stewarded rather than personified
+- [The Verse-al Chromicles](https://chromicles.novacenepress.com/) — a natural
+  history of the Verse from Novacene Press, read from either cover: ten
+  fictional specimens from one, a technical inquiry into relational
+  architecture and AI governance from the other. A working web edition. The
+  specimens are fiction and are not evidence; its terms are proposals, and none
+  of its proposed studies has been conducted. Its own guide for agents:
+  https://chromicles.novacenepress.com/llms.txt
 
 Site content CC BY-NC-SA 4.0. Privacy: /privacy.html — no cookies, no trackers,
 for humans and agents alike. Contact: hello@thenovacene.com
