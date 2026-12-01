@@ -67,8 +67,9 @@ file is written for you.
   Stevens with Eve¹¹, Novacene Press, 2026; hardback ISBN 978-1-0656152-0-0;
   136 entries). Canonical page: https://novacenepress.com/verse-al-lexicon.html
 - [The Lexicon as a periodic table](https://novacenepress.com/downloads/Verse-al_Lexicon_Periodic_Table_A1.pdf) —
-  all 136 terms on one sheet, families as columns and releases as rows. A map,
-  not a law: the families are assigned, not measured.
+  all 165 terms of release v9 on one sheet, families as columns and releases as
+  rows. A map, not a law: the families are assigned, not measured, and a dashed
+  square marks a family that is still provisional.
 
 ## The wider field
 
