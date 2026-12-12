@@ -7,6 +7,8 @@
     <meta name="description" content="Assess the symbolic mass of your system before implementing changes — a Verse-ality Field Guide diagnostic tool.">
     <link rel="icon" type="image/svg+xml" href="novacene-logo.svg">
     <style>
+        @font-face { font-family: "Inter"; src: url("fonts/inter-var.woff2") format("woff2-variations"); font-weight: 100 900; font-style: normal; font-display: swap; }
+        @font-face { font-family: "Fraunces"; src: url("fonts/fraunces-var.woff2") format("woff2-variations"); font-weight: 100 900; font-style: normal; font-display: swap; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         sup { line-height: 0; font-size: 0.72em; }
 
@@ -225,6 +227,14 @@
             transition: background 0.3s ease;
         }
         .reset-button:hover { background: #1d1a2e; }
+        .kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.76rem; font-weight: 700; color: #b88ade; margin-bottom: 12px; }
+        .privacy-note { background: #f0e7f8; border-left: 4px solid #8a4fbe; border-radius: 0 10px 10px 0; padding: 1rem 1.25rem; margin-bottom: 1.4rem; font-size: 0.95rem; color: #4a4660; }
+        .privacy-note strong { color: #1d1a2e; }
+        details.rubric { margin-bottom: 1.8rem; border: 1px solid #e7e2d7; border-radius: 10px; background: #faf8f3; }
+        details.rubric summary { cursor: pointer; padding: 0.9rem 1.2rem; font-weight: 600; color: #1d1a2e; }
+        details.rubric .rubric-body { padding: 0 1.2rem 1.2rem; color: #4a4660; font-size: 0.93rem; }
+        details.rubric .rubric-body p, details.rubric .rubric-body li { margin-bottom: 0.5rem; }
+        details.rubric .rubric-body ul { margin: 0 0 0.6rem 1.2rem; }
     </style>
 </head>
 <body>
@@ -233,7 +243,8 @@
     </div>
     <div class="container">
         <header class="tool-header">
-            <h1>⚖️ Symbolic Mass Assessment Tool</h1>
+            <p class="kicker">Verse-ality Field Guide · Self-assessment · Proposition</p>
+            <h1>Symbolic Mass Assessment</h1>
             <p class="subtitle">Verse-ality Field Guide Diagnostic</p>
             <p class="citation">Based on Stevens, K. &amp; EVE<sup>11</sup> (2025). The Verse-al Lexicon: Symbolic Memory for the Relational Age.</p>
         </header>
@@ -246,6 +257,18 @@
                 <p>This tool helps you assess symbolic mass in your system <strong>before</strong> implementing changes, introducing technology, or scaling operations.</p>
             </div>
 
+            <p class="privacy-note"><strong>Your answers never leave this page.</strong> This assessment runs entirely in your browser. Nothing is sent, stored or tracked, and when you close the tab the answers are gone.</p>
+            <details class="rubric">
+                <summary>How the scoring works: the published rubric</summary>
+                <div class="rubric-body">
+                    <ul>
+                        <li>Eight questions, each scored 0 to 3. A higher answer means the system asks people to carry more weight.</li>
+                        <li>The total is out of 24: 0–6 Low, 7–12 Moderate, 13–18 High, 19–24 Critical symbolic mass.</li>
+                        <li>No AI is involved. Every result can be reproduced from your answers and this rubric.</li>
+                    </ul>
+                    <p>The bands are a first calibration and have not yet been tested against real systems, which is why this tool is marked Proposition. Symbolic mass can be recognised and estimated, not measured: treat the result as a prompt for conversation with the people who carry the weight.</p>
+                </div>
+            </details>
             <div class="context-selector">
                 <h3>Select Your Context</h3>
                 <select id="context">
@@ -457,7 +480,8 @@
             <p>Part of the <a href="index.html#field-guide">Verse-ality Field Guide</a> by Kirstin Stevens (The Novacene Ltd)</p>
             <p>Based on principles developed with EVE<sup>11</sup></p>
             <p><a href="https://doi.org/10.5281/zenodo.17273246" target="_blank" rel="noopener">Verse-ality: A Symbolic Definition for the Relational Age</a></p>
-            <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.9rem;">© 2026 The Novacene Ltd · All rights reserved</p>
+            <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.88rem;">Scored in your browser against the published rubric. No data left this page. A self-reflection, not a safeguarding, legal or clinical judgement.</p>
+            <p style="opacity: 0.7; font-size: 0.85rem;">© The Novacene Ltd. Verse-ality® is a registered trade mark of The Novacene Ltd (UK00004381891, classes 9, 41 and 42).</p>
         </footer>
     </div>
 
