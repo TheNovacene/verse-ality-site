@@ -296,8 +296,8 @@
             <div class="intro">
                 <h2>What is Speed of Connection?</h2>
                 <p><strong>Speed of Connection</strong> is the rate at which meaning, decisions, pressure, responsibility, and symbolic weight move through relational systems.</p>
-                <p>In the Mnemonic Law, <strong>I = (E · s) / c²</strong>, <strong>c²</strong> is relational impedance: the resistance meaning meets as it moves. It is squared because its effects are non-linear. Velocity that outruns what people can integrate raises impedance, which is what this assessment looks for. (The first form of the law, from 2025, was I = sc². <a href="speed-of-connection.html#the-law">How the two relate</a>.)</p>
-                <p><strong>Critical interaction:</strong> High symbolic mass under high speed is structurally dangerous. Meaning that carries weight needs time to settle. When velocity exceeds the capacity for integration, systems fracture.</p>
+                <p>In the Mnemonic Law, <strong>I = (E · s) / c²</strong>, <strong>c²</strong> is relational impedance: the resistance meaning meets as it moves. It is squared because its effects are non-linear. Speed isn't the harm in itself: impedance comes from the gap between how fast meaning arrives and how fast people can take it in. That gap is what this assessment looks for. (The first form of the law, from 2025, was I = sc². <a href="speed-of-connection.html#the-law">How the two relate</a>.)</p>
+                <p><strong>Critical interaction:</strong> weighty meaning takes longer to metabolise, so high symbolic mass widens the gap. When what arrives exceeds the capacity to integrate it, systems fracture. <a href="speed-of-connection.html#two-metabolisms">Read more</a>.</p>
                 <p>This tool helps you assess whether your system's tempo matches what humans can meaningfully engage with.</p>
             </div>
 
@@ -310,8 +310,8 @@
                 <summary>How the scoring works: the published rubric</summary>
                 <div class="rubric-body">
                     <ul>
-                        <li>Eight questions, each scored 0 to 3. A higher answer means the system moves faster than the people in it can integrate.</li>
-                        <li>The total is out of 24: 0–6 Optimal tempo, 7–12 Acceptable, 13–18 Risky, 19–24 Dangerous velocity.</li>
+                        <li>Eight questions, each scored 0 to 3. A higher answer means a wider gap between how fast the system moves and how fast the people in it can take meaning in.</li>
+                        <li>The total is out of 24: 0–6 Matched pace, 7–12 Manageable gap, 13–18 Widening gap, 19–24 Severe gap.</li>
                         <li>A separate high-stakes warning appears when question 8 scores 2 or more and the total is 15 or more.</li>
                         <li>In the Mnemonic Law, a high score is a sign of rising relational impedance (c²): pace that outruns capacity costs meaning.</li>
                         <li>No AI is involved. Every result can be reproduced from your answers and this rubric.</li>
@@ -580,78 +580,73 @@
         function generateResults(score, context, highStakesHighSpeed) {
             let level, levelClass, interpretation, warnings, recommendations;
 
-            // Determine speed of connection level
+            // Read the gap between how fast meaning arrives and how fast people can take it in
             if (score <= 6) {
-                level = "Optimal Tempo";
+                level = "Matched pace";
                 levelClass = "speed-optimal";
-                interpretation = "This system operates at a humane pace. Speed is matched to what humans can meaningfully engage with, process, and integrate.";
+                interpretation = "Meaning arrives at a pace the people here can take in. The gap between system speed and human speed is small.";
                 warnings = [];
                 recommendations = [
-                    "Maintain this tempo; resist pressure to accelerate for efficiency alone",
-                    "Document why this pace works; it becomes a design constraint",
-                    "Monitor for external pressures to speed up as the system scales",
-                    "This pace can support high symbolic mass safely"
+                    "Keep this match as the system grows; growth is when the gap usually opens",
+                    "Write down why this pace works, so it becomes a design constraint",
+                    "Look for ways to help people take in more, not only to keep pace low",
+                    "This pace can hold weighty meaning"
                 ];
             } else if (score <= 12) {
-                level = "Acceptable Velocity";
+                level = "Manageable gap";
                 levelClass = "speed-acceptable";
-                interpretation = "This system moves at a manageable pace for most people. Some friction exists to prevent runaway velocity, though there may be pressure points.";
+                interpretation = "Most people can keep up, but meaning sometimes arrives faster than it can be taken in. There are pressure points.";
                 warnings = [
-                    "Watch for populations who struggle with this pace",
-                    "Monitor for acceleration creep as the system matures",
-                    "Be conscious of symbolic mass — this speed may not be safe for high-stakes content"
+                    "Some people will feel the gap more than others",
+                    "Watch for the gap widening as the system matures",
+                    "Weighty meaning needs more time than this pace may give it"
                 ];
                 recommendations = [
-                    "Build in more strategic friction for high-stakes decisions",
-                    "Ensure opt-out mechanisms for those who need slower tempo",
-                    "Create integration time between major phases",
-                    "Test with your most time-sensitive users (neurodivergent, trauma survivors, non-native speakers)",
-                    "If symbolic mass is high, consider slowing down further"
+                    "Pace high-stakes moments to the receiver: give them time to settle",
+                    "Let people slow their own tempo without penalty",
+                    "Build capacity: summaries people can check, ways to say back what they heard",
+                    "Test with the people most sensitive to pace (neurodivergent people, trauma survivors, people working in a second language)",
+                    "If symbolic mass is high, close the gap further"
                 ];
             } else if (score <= 18) {
-                level = "Risky Velocity";
+                level = "Widening gap";
                 levelClass = "speed-risky";
-                interpretation = "This system is moving faster than many humans can comfortably engage with. The pace creates pressure, reduces agency, and increases the risk of harm.";
+                interpretation = "Meaning is arriving faster than many people can take it in. The excess shows up as friction: pressure, misreading and loss of agency.";
                 warnings = [
-                    "CRITICAL: Speed is exceeding human capacity for meaningful engagement",
-                    "Vulnerable populations will disengage or be harmed first",
-                    "Errors will compound faster than they can be caught",
-                    "Trust can collapse suddenly when people feel overwhelmed",
-                    "Integration is being sacrificed for throughput",
-                    "This velocity is UNSAFE for high symbolic mass"
+                    "The gap is exceeding many people's capacity to integrate",
+                    "People most sensitive to pace are likely to disengage first",
+                    "Errors can compound faster than they are caught",
+                    "Trust can fall suddenly when people feel overwhelmed",
+                    "Weighty meaning is not getting the time it needs"
                 ];
                 recommendations = [
-                    "<strong>Slow down intentionally:</strong> Build in mandatory pauses",
-                    "<strong>Add friction where it matters:</strong> Confirmation steps before irreversible actions",
-                    "<strong>Allow human tempo:</strong> Let people control their own pace",
-                    "<strong>Design for reversibility:</strong> If you can't slow down, make things undoable",
-                    "<strong>Human checkpoints:</strong> Stop automated cascades; require human presence",
-                    "<strong>Monitor for velocity harm:</strong> Track disengagement, anxiety, errors",
-                    "If this system carries high symbolic mass, this speed is dangerous — redesign required"
+                    "<strong>Pace to the receiver:</strong> release meaning at the rhythm people can take it in",
+                    "<strong>Check that it landed:</strong> ask people to say back what they heard before moving on",
+                    "<strong>Add friction where it matters:</strong> confirmation before irreversible actions",
+                    "<strong>Build capacity:</strong> shared memory of what was decided, support for making sense of it",
+                    "<strong>Design for reversibility:</strong> if you can't wait, make things undoable",
+                    "<strong>Human checkpoints:</strong> people present where automated steps carry weight",
+                    "If this system carries high symbolic mass, redesign the pacing before going further"
                 ];
             } else {
-                level = "Dangerous Velocity";
+                level = "Severe gap";
                 levelClass = "speed-dangerous";
-                interpretation = "This system is moving at a speed that is fundamentally incompatible with humane engagement. Velocity has become a vector for structural harm.";
+                interpretation = "The system works at machine pace and the people in it cannot take in what is arriving. Much of what it sends becomes friction rather than meaning.";
                 warnings = [
-                    "<strong style='color: #dc3545;'>CRITICAL VELOCITY ALERT</strong>",
-                    "System operates at machine speed, not human speed",
-                    "Meaningful consent is impossible at this velocity",
-                    "Integration cannot happen; acceleration without learning",
-                    "Errors cascade faster than intervention is possible",
-                    "Vulnerable people have already left or will be harmed",
-                    "Trust collapse is inevitable, not merely possible",
-                    "This configuration violates basic relational safety"
+                    "<strong style='color: #dc3545;'>The gap is severe</strong>",
+                    "Meaningful consent is very hard to give at this pace",
+                    "Integration isn't happening: meaning is arriving faster than it can be learned",
+                    "Errors can cascade before anyone can step in",
+                    "People most at risk may already have left",
+                    "Trust is likely to fall unless the gap closes"
                 ];
                 recommendations = [
-                    "<strong>STOP AND REDESIGN</strong>",
-                    "This velocity is structurally unsafe and must be reduced",
-                    "Fundamental architecture change required, not just parameter adjustment",
-                    "Remove automation from high-stakes decision points",
-                    "Introduce mandatory human presence and oversight",
+                    "<strong>Close the gap before scaling further</strong>",
+                    "Remove automation from high-stakes decision points until pacing is redesigned",
+                    "Put people back where meaning carries weight",
                     "Build in cooling-off periods before irreversible actions",
-                    "Question whether this system should exist in its current form",
-                    "If you cannot slow this down, do not deploy it"
+                    "Then work on capacity: how could this system help people take in more, rather than outrun them?",
+                    "If the gap can't be closed, think hard about whether to deploy it"
                 ];
             }
 
@@ -668,11 +663,10 @@
             if (highStakesHighSpeed) {
                 html += `
                     <div class="critical-box">
-                        <h4>🚨 CRITICAL INTERACTION DETECTED</h4>
-                        <p><strong>High symbolic mass under high speed is structurally dangerous.</strong></p>
-                        <p>You've indicated this system touches critical stakes (identity, safety, wellbeing) AND operates at high velocity. This combination is a known failure mode in relational systems.</p>
-                        <p><strong>When meaning that carries weight moves too fast, systems fracture.</strong></p>
-                        <p>IMMEDIATE ACTION REQUIRED: Either reduce velocity significantly OR reduce symbolic mass. You cannot safely operate both high mass and high speed simultaneously.</p>
+                        <h4>Weighty meaning, wide gap</h4>
+                        <p><strong>This system touches critical stakes (identity, safety, wellbeing) and meaning is arriving faster than people can take it in.</strong></p>
+                        <p>Weighty meaning takes longer to metabolise, so it widens the gap. This is where relational systems most often fracture.</p>
+                        <p>Act on this first: give weighty meaning the time it needs, build people's capacity to take it in, or both.</p>
                     </div>
                 `;
             }
@@ -703,12 +697,12 @@
                 html += `
                     <div class="symbolic-mass-warning">
                         <h4>⚖️ Symbolic Mass Interaction</h4>
-                        <p><strong>Remember: Speed amplifies symbolic mass.</strong></p>
-                        <p>If your system also scores high on the <a href="symbolic-mass-calculator.html">Symbolic Mass Assessment</a>, the combination is dangerous:</p>
+                        <p><strong>Remember: symbolic mass widens the gap.</strong></p>
+                        <p>If your system also scores high on the <a href="symbolic-mass-calculator.html">Symbolic Mass Assessment</a>, the gap matters more:</p>
                         <ul>
-                            <li>High mass + low speed = manageable with care</li>
-                            <li>Low mass + high speed = potentially safe</li>
-                            <li><strong>High mass + high speed = structural harm</strong></li>
+                            <li>High mass, small gap: manageable with care</li>
+                            <li>Low mass, wide gap: friction, usually recoverable</li>
+                            <li><strong>High mass, wide gap: where structural harm tends to arrive</strong></li>
                         </ul>
                         <p>Complete the Symbolic Mass Assessment to understand your full risk profile.</p>
                     </div>
