@@ -7,6 +7,8 @@
     <meta name="description" content="Assess whether your system's tempo matches what humans can meaningfully engage with — a Verse-ality Field Guide diagnostic tool.">
     <link rel="icon" type="image/svg+xml" href="novacene-logo.svg">
     <style>
+        @font-face { font-family: "Inter"; src: url("fonts/inter-var.woff2") format("woff2-variations"); font-weight: 100 900; font-style: normal; font-display: swap; }
+        @font-face { font-family: "Fraunces"; src: url("fonts/fraunces-var.woff2") format("woff2-variations"); font-weight: 100 900; font-style: normal; font-display: swap; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         sup { line-height: 0; font-size: 0.72em; }
 
@@ -267,6 +269,14 @@
         }
         .tool-link a { color: #8a4fbe; text-decoration: none; font-weight: 600; }
         .tool-link a:hover { text-decoration: underline; }
+        .kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.76rem; font-weight: 700; color: #b88ade; margin-bottom: 12px; }
+        .privacy-note { background: #f0e7f8; border-left: 4px solid #8a4fbe; border-radius: 0 10px 10px 0; padding: 1rem 1.25rem; margin-bottom: 1.4rem; font-size: 0.95rem; color: #4a4660; }
+        .privacy-note strong { color: #1d1a2e; }
+        details.rubric { margin-bottom: 1.8rem; border: 1px solid #e7e2d7; border-radius: 10px; background: #faf8f3; }
+        details.rubric summary { cursor: pointer; padding: 0.9rem 1.2rem; font-weight: 600; color: #1d1a2e; }
+        details.rubric .rubric-body { padding: 0 1.2rem 1.2rem; color: #4a4660; font-size: 0.93rem; }
+        details.rubric .rubric-body p, details.rubric .rubric-body li { margin-bottom: 0.5rem; }
+        details.rubric .rubric-body ul { margin: 0 0 0.6rem 1.2rem; }
     </style>
 </head>
 <body>
@@ -275,17 +285,18 @@
     </div>
     <div class="container">
         <header class="tool-header">
-            <h1>⚡ Speed of Connection Assessment Tool</h1>
+            <p class="kicker">Verse-ality Field Guide · Self-assessment · Proposition</p>
+            <h1>Speed of Connection Assessment</h1>
             <p class="subtitle">Verse-ality Field Guide Diagnostic</p>
-            <div class="equation">I = sc²</div>
-            <p class="citation">Based on Stevens, K. (2025). Verse-ality: A Symbolic Definition for the Relational Age.</p>
+            <div class="equation">I = (E · s) / c²</div>
+            <p class="citation">Based on Stevens, K. &amp; EVE<sup>11</sup> (2025). The Mnemonic Law, v2. doi.org/10.5281/zenodo.15763633</p>
         </header>
 
         <main>
             <div class="intro">
                 <h2>What is Speed of Connection?</h2>
                 <p><strong>Speed of Connection</strong> is the rate at which meaning, decisions, pressure, responsibility, and symbolic weight move through relational systems.</p>
-                <p>In the Verse-ality equation <strong>I = sc²</strong>, speed of connection (c) is squared because its effects are non-linear. Small increases in velocity can produce dramatic changes in system behaviour — for better or worse.</p>
+                <p>In the Mnemonic Law, <strong>I = (E · s) / c²</strong>, <strong>c²</strong> is relational impedance: the resistance meaning meets as it moves. It is squared because its effects are non-linear. Velocity that outruns what people can integrate raises impedance, which is what this assessment looks for. (The first form of the law, from 2025, was I = sc². <a href="speed-of-connection.html#the-law">How the two relate</a>.)</p>
                 <p><strong>Critical interaction:</strong> High symbolic mass under high speed is structurally dangerous. Meaning that carries weight needs time to settle. When velocity exceeds the capacity for integration, systems fracture.</p>
                 <p>This tool helps you assess whether your system's tempo matches what humans can meaningfully engage with.</p>
             </div>
@@ -294,6 +305,20 @@
                 <p>💡 <strong>Tip:</strong> For best results, complete the <a href="symbolic-mass-calculator.html">Symbolic Mass Assessment</a> first, then use this tool to check if your speed matches your symbolic weight.</p>
             </div>
 
+            <p class="privacy-note"><strong>Your answers never leave this page.</strong> This assessment runs entirely in your browser. Nothing is sent, stored or tracked, and when you close the tab the answers are gone.</p>
+            <details class="rubric">
+                <summary>How the scoring works: the published rubric</summary>
+                <div class="rubric-body">
+                    <ul>
+                        <li>Eight questions, each scored 0 to 3. A higher answer means the system moves faster than the people in it can integrate.</li>
+                        <li>The total is out of 24: 0–6 Optimal tempo, 7–12 Acceptable, 13–18 Risky, 19–24 Dangerous velocity.</li>
+                        <li>A separate high-stakes warning appears when question 8 scores 2 or more and the total is 15 or more.</li>
+                        <li>In the Mnemonic Law, a high score is a sign of rising relational impedance (c²): pace that outruns capacity costs meaning.</li>
+                        <li>No AI is involved. Every result can be reproduced from your answers and this rubric.</li>
+                    </ul>
+                    <p>The bands are a first calibration and have not yet been tested against real systems, which is why this tool is marked Proposition.</p>
+                </div>
+            </details>
             <div class="context-selector">
                 <h3>Select Your Context</h3>
                 <select id="context">
@@ -507,9 +532,10 @@
         <footer class="tool-footer">
             <p><strong>Speed of Connection Assessment Tool</strong></p>
             <p>Part of the <a href="index.html#field-guide">Verse-ality Field Guide</a> by Kirstin Stevens (The Novacene Ltd)</p>
-            <p>Based on I = sc² developed with EVE<sup>11</sup></p>
+            <p>Based on the Mnemonic Law, I = (E · s) / c², developed with EVE<sup>11</sup></p>
             <p><a href="https://doi.org/10.5281/zenodo.17273246" target="_blank" rel="noopener">Verse-ality: A Symbolic Definition for the Relational Age</a></p>
-            <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.9rem;">© 2026 The Novacene Ltd · All rights reserved</p>
+            <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.88rem;">Scored in your browser against the published rubric. No data left this page. A self-reflection, not a safeguarding, legal or clinical judgement.</p>
+            <p style="opacity: 0.7; font-size: 0.85rem;">© The Novacene Ltd. Verse-ality® is a registered trade mark of The Novacene Ltd (UK00004381891, classes 9, 41 and 42).</p>
         </footer>
     </div>
 
