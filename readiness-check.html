@@ -70,10 +70,11 @@ details li{margin-bottom:.35rem}
 .res li span{display:block;color:var(--soft)}
 .quote{background:var(--accent-soft);border-radius:12px;padding:1.2rem 1.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .quote b{display:block}.quote p:last-child{margin:0}
-.next{background:var(--accent-soft);border-radius:14px;padding:1.5rem;margin-top:2.2rem}.next h3{margin-top:0}
+.next{background:var(--accent-soft);border-radius:14px;padding:1.5rem;margin-top:2.2rem}.next h3{margin-top:0}.next>p:last-child{margin:0}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:1.1rem 0}.ways>div{background:var(--card);border-radius:12px;padding:1.2rem;display:flex;flex-direction:column;align-items:flex-start}.ways p{flex:1}h4{font:600 1.1rem/1.3 Fraunces,Georgia,serif;margin:0 0 .4rem}.btn.alt{background:#fff;color:var(--deep)}
 .fine{color:var(--soft);font-size:.88rem;margin-top:1.8rem}
 footer{padding:1.6rem 16px 2.5rem;text-align:center;color:var(--soft);font-size:.9rem}
-@media print{.nv-strip,.top,.bar,.nav,.next .btn,footer,details:not(.more){display:none!important}body{background:#fff}.box{border:0;box-shadow:none;margin:0;max-width:none}.out{background:#fff;color:var(--ink);border:2px solid var(--ink)}.out h2{color:var(--ink)}.dom,.res li,.quote{break-inside:avoid}}
+@media print{.nv-strip,.top,.bar,.nav,.ways,footer,details:not(.more){display:none!important}body{background:#fff}.box{border:0;box-shadow:none;margin:0;max-width:none}.out{background:#fff;color:var(--ink);border:2px solid var(--ink)}.out h2{color:var(--ink)}.dom,.res li,.quote{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -203,7 +204,11 @@ function result(){
  ${r.A.some(x=>x.a==="na")?`<h3>What you said doesn't apply</h3><ul>${r.A.filter(x=>x.a==="na").map(x=>`<li>${x.q}<span>Your reason: ${esc(S.why[x.id])}</span></li>`).join("")}</ul>`:""}
  ${S.own.some(x=>x.trim())?`<h3>Your own boundary</h3><div class="quote">${S.own[0].trim()?`<p><b>What it must never do</b>${esc(S.own[0].trim())}</p>`:""}${S.own[1].trim()?`<p><b>How we would know</b>${esc(S.own[1].trim())}</p>`:""}</div>`:""}
  <div class="nav"><button type="button" id="save">Download my profile</button><button type="button" class="ghost" id="print">Print or save as PDF</button><button type="button" class="ghost" id="back">Change my answers</button><button type="button" class="ghost" id="reset">Start again</button></div><p class="err" id="err" role="status" hidden></p>
- <div class="next"><h3>What happens next</h3><p>Share your profile with your leadership team, and agree who will take each priority. If you'd like someone independent to look at the evidence, ask The Novacene for a review.</p><p>This check isn't a certificate or legal advice. Verse-ality Certified is only given after an independent audit by a person.</p><a class="btn" href="mailto:hello@thenovacene.com?subject=Independent%20evidence%20review">Ask about a review</a><p style="margin:.8rem 0 0">Or email hello@thenovacene.com. Your answers aren't sent with the email.</p></div>
+ <div class="next"><h3>Work on this with The Novacene</h3><p>You don't have to do this on your own. Become a client and start in the way that suits you.</p>
+ <div class="ways"><div><h4>Talk it through</h4><p>Book a free 30-minute call with Kirstin Stevens. Bring your profile, and leave with a clear next step.</p><a class="btn" href="https://calendly.com/thenovacene/meet-with-kirstin">Book a free call</a></div>
+ <div><h4>Go deeper</h4><p>Create a free client account to take the full readiness review, and share it with us when you're ready.</p><a class="btn alt" href="https://portal.thenovacene.com/">Create a free account</a></div></div>
+ <p>Your answers here aren't sent to us or carried into an account, so download your profile first. You can also email <a href="mailto:hello@thenovacene.com?subject=Readiness%20check">hello@thenovacene.com</a>.</p>
+ <p>This check isn't a certificate or legal advice. Verse-ality Certified is only given after an independent audit by a person.</p></div>
  ${METHOD}<p class="fine">Verse-ality® is a registered trade mark of The Novacene Ltd (UK00004381891, classes 9, 41 and 42). "Verse-ality Certified™" is a further mark of The Novacene Ltd.</p></section>`;
 }
 function text(){
