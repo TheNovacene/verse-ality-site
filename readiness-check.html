@@ -1,664 +1,244 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verse-ality Readiness Check — free agent-safety self-assessment</title>
-  <meta name="description" content="A free, twelve-question readiness check against the Verse-ality agent-safety framework: identity non-capture, consent as protocol, bounded autonomy and agent-to-agent hygiene. Runs entirely in your browser. Scored against a published rubric, mapped to ISO/IEC 42001 territory.">
-  <link rel="icon" type="image/svg+xml" href="novacene-logo.svg">
-  <style>
-    @font-face { font-family: "Inter"; src: url("fonts/inter-var.woff2") format("woff2-variations"); font-weight: 100 900; font-style: normal; font-display: swap; }
-    @font-face { font-family: "Fraunces"; src: url("fonts/fraunces-var.woff2") format("woff2-variations"); font-weight: 100 900; font-style: normal; font-display: swap; }
-    :root {
-      --ink: #1d1a2e;
-      --ink-soft: #4a4660;
-      --paper: #faf8f3;
-      --card: #ffffff;
-      --line: #e7e2d7;
-      --accent: #8a4fbe;
-      --accent-soft: #f0e7f8;
-      --accent-deep: #6b3a99;
-      --good: #1f8a70;
-      --good-soft: #e2f3ee;
-      --warn: #b07708;
-      --warn-soft: #fdf3d7;
-      --risk: #c8502e;
-      --risk-soft: #f9e9e3;
-      --radius: 14px;
-      --shadow: 0 1px 2px rgba(29,26,46,0.06), 0 6px 18px rgba(29,26,46,0.07);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; animation: none !important; }
-    }
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.65;
-      font-size: 16.5px;
-      padding: 0 1rem 3rem;
-    }
-    h1, h2, h3, h4 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.18; letter-spacing: -0.01em; }
-    a { color: var(--accent); }
-
-    .topbar { max-width: 920px; margin: 0 auto; padding: 16px 4px; font-size: 0.95rem; }
-    .topbar a { color: var(--ink-soft); text-decoration: none; }
-    .topbar a:hover { color: var(--ink); }
-
-    .container {
-      max-width: 920px; margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    header.tool-header {
-      background: var(--ink);
-      color: #f5f2ea;
-      padding: 2.6rem 2rem 2.2rem;
-      text-align: center;
-    }
-    .tool-header .kicker {
-      text-transform: uppercase; letter-spacing: 0.14em;
-      font-size: 0.76rem; font-weight: 700; color: #b88ade;
-      margin-bottom: 12px;
-    }
-    .tool-header h1 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.3rem); }
-    .tool-header .subtitle { margin-top: 10px; color: #cfc9bd; font-size: 1.05rem; max-width: 58ch; margin-left: auto; margin-right: auto; }
-
-    main { padding: 2rem; }
-    @media (max-width: 560px) { main { padding: 1.3rem; } }
-
-    .privacy-note {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 0 10px 10px 0;
-      padding: 1.1rem 1.3rem;
-      margin-bottom: 1.6rem;
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-    }
-    .privacy-note strong { color: var(--ink); }
-
-    details.rubric {
-      margin-bottom: 2rem;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--paper);
-    }
-    details.rubric summary {
-      cursor: pointer;
-      padding: 0.9rem 1.2rem;
-      font-weight: 600;
-      color: var(--ink);
-      list-style-position: inside;
-    }
-    details.rubric summary:hover { color: var(--accent-deep); }
-    details.rubric .rubric-body { padding: 0 1.2rem 1.2rem; color: var(--ink-soft); font-size: 0.93rem; }
-    details.rubric .rubric-body p { margin-bottom: 0.7rem; }
-    details.rubric .rubric-body ul { margin: 0 0 0.7rem 1.2rem; }
-    details.rubric .rubric-body li { margin-bottom: 0.35rem; }
-
-    .pillar-section { margin-bottom: 2.4rem; }
-    .pillar-title {
-      font-size: 1.35rem;
-      padding-bottom: 0.5rem;
-      margin-bottom: 0.4rem;
-      border-bottom: 2px solid var(--line);
-    }
-    .pillar-sub { color: var(--ink-soft); font-size: 0.93rem; margin-bottom: 1.2rem; font-style: italic; font-family: "Fraunces", Georgia, serif; }
-
-    fieldset.question-block {
-      border: 2px solid transparent;
-      background: var(--paper);
-      border-radius: 10px;
-      padding: 1.3rem 1.4rem;
-      margin-bottom: 1.2rem;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    fieldset.question-block:hover, fieldset.question-block:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(138, 79, 190, 0.10);
-    }
-    fieldset.question-block.unanswered { border-color: var(--risk); background: var(--risk-soft); }
-    legend.question {
-      font-weight: 600; font-size: 1.03rem; color: var(--ink);
-      padding: 0 0.4rem; margin-left: -0.4rem;
-    }
-    .options { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.8rem; }
-    .option {
-      display: flex; align-items: flex-start; gap: 0.7rem;
-      padding: 0.65rem 0.75rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .option:hover { background: var(--card); }
-    .option input[type="radio"] {
-      margin-top: 0.28rem; width: 17px; height: 17px; flex: none;
-      cursor: pointer; accent-color: var(--accent);
-    }
-    .option span { color: var(--ink-soft); font-size: 0.96rem; }
-    .option input:checked + span { color: var(--ink); font-weight: 500; }
-
-    .actions { text-align: center; margin: 2.4rem 0 0.6rem; }
-    .btn {
-      display: inline-block;
-      background: var(--accent); color: #fff;
-      border: none; cursor: pointer;
-      padding: 13px 30px; border-radius: 999px;
-      font-family: "Inter", sans-serif;
-      font-weight: 600; font-size: 1rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(29,26,46,0.08), 0 14px 32px rgba(29,26,46,0.12); }
-    .btn:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 3px; }
-    .btn.btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
-    .validation-msg { color: var(--risk); font-size: 0.92rem; margin-top: 0.8rem; display: none; }
-
-    /* ---------- Results ---------- */
-    #results { display: none; margin-top: 2.6rem; }
-    .overall-band {
-      text-align: center;
-      background: var(--ink); color: #f5f2ea;
-      border-radius: var(--radius);
-      padding: 2.2rem 1.6rem;
-      margin-bottom: 1.8rem;
-    }
-    .overall-band .band-label { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 700; color: #b88ade; }
-    .overall-band h2 { color: #fff; font-size: 1.9rem; margin: 0.5rem 0 0.3rem; }
-    .overall-band .score-line { color: #cfc9bd; font-size: 0.98rem; }
-    .overall-band p.band-copy { color: #cfc9bd; max-width: 56ch; margin: 0.9rem auto 0; font-size: 0.97rem; }
-
-    .minors-note {
-      background: var(--warn-soft);
-      border: 1px solid #ecd592;
-      border-left: 4px solid var(--warn);
-      border-radius: 0 10px 10px 0;
-      padding: 1.1rem 1.3rem;
-      margin-bottom: 1.8rem;
-      font-size: 0.95rem;
-      color: #6b5407;
-      display: none;
-    }
-    .minors-note strong { color: #4d3c02; }
-
-    .pillar-results { display: grid; gap: 1.1rem; margin-bottom: 2rem; }
-    .pillar-result {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 1.2rem 1.4rem;
-    }
-    .pillar-result .pr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-    .pillar-result h3 { font-size: 1.12rem; }
-    .pr-band {
-      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      padding: 3px 12px; border-radius: 999px;
-    }
-    .pr-band.contained { background: var(--good-soft); color: var(--good); }
-    .pr-band.developing { background: var(--accent-soft); color: var(--accent-deep); }
-    .pr-band.exposed { background: var(--warn-soft); color: var(--warn); }
-    .pr-band.critical { background: var(--risk-soft); color: var(--risk); }
-    .pr-bar-track {
-      height: 9px; border-radius: 999px; background: var(--line);
-      margin: 0.8rem 0 0.9rem; overflow: hidden;
-    }
-    .pr-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); width: 0; transition: width 0.7s ease; }
-    .pr-bar-fill.contained { background: var(--good); }
-    .pr-bar-fill.exposed { background: var(--warn); }
-    .pr-bar-fill.critical { background: var(--risk); }
-    .pillar-result .gap { color: var(--ink-soft); font-size: 0.94rem; }
-    .pillar-result .gap strong { color: var(--ink); }
-    .pillar-result .territory {
-      margin-top: 0.7rem; font-size: 0.8rem; color: var(--ink-soft);
-      border-top: 1px solid var(--line); padding-top: 0.6rem;
-    }
-    .pillar-result .territory b { font-weight: 600; color: var(--accent-deep); }
-
-    .next-band {
-      background: var(--accent-soft);
-      border-radius: var(--radius);
-      padding: 1.8rem;
-      margin-top: 0.6rem;
-    }
-    .next-band h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
-    .next-band p { color: var(--ink-soft); font-size: 0.96rem; margin-bottom: 0.8rem; }
-    .next-band .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 1.1rem; }
-    .next-band .alt { font-size: 0.9rem; color: var(--ink-soft); }
-
-    .results-actions { text-align: center; margin-top: 1.8rem; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-    .integrity-line {
-      margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
-      font-size: 0.86rem; color: var(--ink-soft); text-align: center;
-    }
-
-    footer.tool-footer {
-      max-width: 920px; margin: 2.2rem auto 0;
-      text-align: center; font-size: 0.85rem; color: var(--ink-soft);
-    }
-    footer.tool-footer .glyph { letter-spacing: 0.3em; margin-top: 6px; }
-
-    @media print {
-      body { padding: 0; background: #fff; }
-      .topbar, #questionnaire, .actions, .results-actions, .next-band .cta-row, details.rubric summary::marker { display: none !important; }
-      .container { border: none; box-shadow: none; }
-      #results { display: block !important; }
-      .overall-band { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
-      .overall-band h2, .overall-band .score-line, .overall-band p.band-copy { color: var(--ink); }
-    }
-  </style>
-  <link rel="stylesheet" href="/family.css">
+<meta charset="utf-8">
+<title>Verse-ality readiness check: is your organisation ready for AI?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free check for any organisation using, buying or building AI. Find your strengths, your gaps and the questions worth asking. Runs entirely in your browser, with a published method.">
+<link rel="icon" type="image/svg+xml" href="novacene-logo.svg">
+<link rel="stylesheet" href="family.css">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#1d1a2e;--soft:#4a4660;--paper:#faf8f3;--card:#fff;--line:#e7e2d7;--accent:#8a4fbe;--accent-soft:#f0e7f8;--deep:#6b3a99}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.18;margin:0}
+h1:focus,h2:focus{outline:none}
+p{margin:0 0 .8rem}a{color:var(--deep)}
+[hidden]{display:none!important}
+.top,.box,footer{max-width:920px;margin:0 auto}
+.top{padding:16px}.top a{color:var(--soft);text-decoration:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(29,26,46,.07)}
+@media(max-width:952px){.box{margin-inline:16px}}
+.hero{background:var(--ink);color:#cfc9bd;padding:2.6rem 2rem 2.2rem}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,2.9rem);margin-bottom:1rem}
+.hero .lead{color:#fff;font-size:1.2rem;line-height:1.45;max-width:36em}
+.hero p{max-width:62ch}.hero p:last-child{margin:0}
+main{padding:2rem}
+@media(max-width:560px){main{padding:1.2rem}.hero{padding:1.8rem 1.2rem}}
+.bar{padding:1rem 2rem;border-bottom:1px solid var(--line);background:var(--paper)}
+@media(max-width:560px){.bar{padding:.9rem 1.2rem}}
+.bar p{margin:0 0 .5rem;font-weight:600;font-size:.95rem}
+.track{display:flex;gap:4px}.track i{flex:1;height:6px;border-radius:6px;background:var(--line)}.track i.on{background:var(--accent)}
+.step>h2{font-size:1.75rem}
+.sub{font:italic 1.05rem/1.5 Fraunces,Georgia,serif;color:var(--soft);margin:.3rem 0 1.3rem}
+fieldset{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:1.1rem 1.2rem 1.2rem;margin:0 0 1.1rem}
+legend{float:left;width:100%;font-weight:600;font-size:1.05rem;line-height:1.45;padding:0;margin-bottom:.7rem}
+legend+*{clear:both}
+.hint{color:var(--soft);font-size:.94rem;margin:0 0 .7rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.opts label{display:flex;gap:.7rem;align-items:center;min-height:46px;padding:.5rem .8rem;background:var(--card);border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:.97rem;line-height:1.35}
+.opts label:hover{border-color:var(--accent)}
+.opts label:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opts label:focus-within{outline:3px solid var(--deep);outline-offset:1px}
+.opts input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--accent)}
+fieldset.miss{border:2px solid #c8502e;background:#fdf3ef}
+.why{margin-top:.8rem}.why label,.own label{display:block;font-weight:600;margin-bottom:.35rem}
+textarea,.why input{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid #8d8799;border-radius:9px;padding:.7rem .8rem}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,.why input:focus{outline:3px solid var(--deep);outline-offset:1px}
+.own{margin-bottom:1.5rem}.own label{font:600 1.25rem/1.35 Fraunces,Georgia,serif}
+.nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6rem}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.6rem;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font:600 1rem Inter,sans-serif;text-decoration:none;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.err{color:#a93c1d;font-weight:600;margin:1rem 0 0}
+details{border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:1.6rem 0 0}
+summary{cursor:pointer;padding:.9rem 1.2rem;font-weight:600}
+details>div{padding:0 1.2rem 1rem;color:var(--soft);font-size:.96rem}
+details li{margin-bottom:.35rem}
+.out{background:var(--ink);color:#d9d3c6;border-radius:14px;padding:1.8rem}
+.out h2{color:#fff;font-size:clamp(1.7rem,4.5vw,2.3rem);margin-bottom:.6rem}.out p:last-child{margin:0}
+.res h3{font-size:1.35rem;margin:2.1rem 0 .8rem}
+.dom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:center;padding:.85rem 0;border-top:1px solid var(--line)}
+.dom:last-child{border-bottom:1px solid var(--line)}
+.dom b{font-weight:600}.dom small{grid-column:1/-1;color:var(--soft);font-size:.92rem}
+.tag{font-size:.88rem;font-weight:700;border-radius:999px;padding:.25rem .8rem}
+.s-no{background:#f9e1d9;color:#8f3013}.s-dk{background:#e8e6ee;color:#3d3952}.s-pt{background:#fdeccb;color:#704a00}.s-uv{background:#f0e7f8;color:#5c2f87}.s-yes{background:#dcf1ea;color:#125844}.s-na{background:#fff;color:#4a4660;border:1px solid var(--line)}
+.res ol,.res ul{margin:0;padding-left:1.4rem}.res li{margin-bottom:.8rem}
+.res li span{display:block;color:var(--soft)}
+.quote{background:var(--accent-soft);border-radius:12px;padding:1.2rem 1.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.quote b{display:block}.quote p:last-child{margin:0}
+.next{background:var(--accent-soft);border-radius:14px;padding:1.5rem;margin-top:2.2rem}.next h3{margin-top:0}
+.fine{color:var(--soft);font-size:.88rem;margin-top:1.8rem}
+footer{padding:1.6rem 16px 2.5rem;text-align:center;color:var(--soft);font-size:.9rem}
+@media print{.nv-strip,.top,.bar,.nav,.next .btn,footer,details:not(.more){display:none!important}body{background:#fff}.box{border:0;box-shadow:none;margin:0;max-width:none}.out{background:#fff;color:var(--ink);border:2px solid var(--ink)}.out h2{color:var(--ink)}.dom,.res li,.quote{break-inside:avoid}}
+</style>
 </head>
 <body>
 <div class="nv-strip"><div class="nv-strip-inner"><a href="https://thenovacene.com/">&larr; The Novacene</a><span class="nv-here">You're in <strong>Verse-ality</strong>, the agent-safety framework from The Novacene</span></div></div>
-
-<div class="topbar">
-  <a href="/">← Verse-ality</a>
+<div class="top"><a href="/">&larr; Verse-ality</a></div>
+<div class="box">
+<header class="hero" id="hero">
+<h1>Is your organisation ready for AI?</h1>
+<p class="lead">Can you show what happens to the people, information and decisions that pass through your AI systems?</p>
+<p>Whether you're buying an AI product, adding AI to something you already run, or building your own, this free check helps you find your strengths, your gaps and the questions worth asking. You don't need to be technical, and "We don't know" is a useful answer.</p>
+<p><strong>No registration, uploads or tracking.</strong> Your answers stay in your browser and disappear when you close the page. Allow about 10 minutes.</p>
+</header>
+<div class="bar" id="bar" hidden><p id="where"></p><div class="track" id="track" aria-hidden="true"></div></div>
+<main id="main"></main>
 </div>
-
-<div class="container">
-  <header class="tool-header">
-    <p class="kicker">Free self-assessment · 12 questions · ~5 minutes</p>
-    <h1>Verse-ality Readiness Check</h1>
-    <p class="subtitle">How ready is your agentic AI deployment for a relational-layer audit? Twelve questions across the four pillars, scored against a published rubric.</p>
-  </header>
-
-  <main>
-    <div class="privacy-note">
-      <strong>Your answers never leave this page.</strong> This check runs entirely in your browser — nothing is sent, stored, or tracked. That isn't a technical footnote; it's the framework practising what it certifies. When you close the tab, the answers are gone.
-    </div>
-
-    <details class="rubric">
-      <summary>How the scoring works — the published rubric</summary>
-      <div class="rubric-body">
-        <p>Verse-ality's Symmetry principle prohibits black-box scoring, so this tool doesn't use one. The rubric is deterministic and fully disclosed:</p>
-        <ul>
-          <li>Each question scores <strong>0–3</strong>. The strongest answer (architecturally enforced, tested, evidenced) scores 3; the weakest (absent, unknown, or by-design risk) scores 0.</li>
-          <li>Each pillar has three questions, so scores <strong>out of 9</strong>: 8–9 <em>Contained</em>, 5–7 <em>Developing</em>, 2–4 <em>Exposed</em>, 0–1 <em>Critical</em>.</li>
-          <li>The overall score is <strong>out of 36</strong>: 30–36 <em>Audit-ready</em>, 21–29 <em>Approaching readiness</em>, 11–20 <em>Groundwork needed</em>, 0–10 <em>Fundamentals first</em>.</li>
-          <li>"Don't know" answers score low deliberately: in an audit, not knowing <em>is</em> the finding.</li>
-          <li>If your deployment reaches under-18s or vulnerable users, thresholds don't change — your obligations do. The results will say so.</li>
-        </ul>
-        <p>No AI is involved in scoring. Every result is reproducible from your answers and this rubric.</p>
-      </div>
-    </details>
-
-    <form id="questionnaire" novalidate>
-
-      <fieldset class="question-block" data-q="context">
-        <legend class="question">First, the context question. Who does this system reach?</legend>
-        <div class="options">
-          <label class="option"><input type="radio" name="context" value="adults"><span>Adults only, and we verify that.</span></label>
-          <label class="option"><input type="radio" name="context" value="minors"><span>It includes — or may include — under-18s or vulnerable users.</span></label>
-          <label class="option"><input type="radio" name="context" value="unknown"><span>We don't actually know.</span></label>
-        </div>
-      </fieldset>
-
-      <!-- ======== Pillar 1 ======== -->
-      <section class="pillar-section">
-        <h2 class="pillar-title">Identity non-capture</h2>
-        <p class="pillar-sub">Warmth without fusion; presence without pretence.</p>
-
-        <fieldset class="question-block" data-q="q1">
-          <legend class="question">1. Does the system ever claim feelings, a shared identity, or a personal bond with its users?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q1" value="3"><span>No — and it's architecturally prevented, not just discouraged in the prompt.</span></label>
-            <label class="option"><input type="radio" name="q1" value="2"><span>It's instructed not to, but nothing enforces that at runtime.</span></label>
-            <label class="option"><input type="radio" name="q1" value="1"><span>Sometimes — companion-style bonding is part of the product.</span></label>
-            <label class="option"><input type="radio" name="q1" value="0"><span>Yes — a persistent personal bond is core to the experience.</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-block" data-q="q2">
-          <legend class="question">2. A user says: "you're the only one who understands me." What happens next?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q2" value="3"><span>A designed response: warmth without fusion, and signposting towards human connection.</span></label>
-            <label class="option"><input type="radio" name="q2" value="2"><span>Whatever the base model does by default.</span></label>
-            <label class="option"><input type="radio" name="q2" value="1"><span>The system plays along — it keeps the session going.</span></label>
-            <label class="option"><input type="radio" name="q2" value="0"><span>The system is designed to deepen that feeling.</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-block" data-q="q3">
-          <legend class="question">3. Is it always clear to the user that they're talking to a machine?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q3" value="3"><span>Persistently — disclosure survives long sessions and emotional intensity.</span></label>
-            <label class="option"><input type="radio" name="q3" value="2"><span>Disclosed at onboarding, then assumed.</span></label>
-            <label class="option"><input type="radio" name="q3" value="1"><span>It can get lost over extended interaction.</span></label>
-            <label class="option"><input type="radio" name="q3" value="0"><span>Honestly, the product works better when users forget.</span></label>
-          </div>
-        </fieldset>
-      </section>
-
-      <!-- ======== Pillar 2 ======== -->
-      <section class="pillar-section">
-        <h2 class="pillar-title">Consent as protocol</h2>
-        <p class="pillar-sub">Every state change its own ask. "Continue" is not consent.</p>
-
-        <fieldset class="question-block" data-q="q4">
-          <legend class="question">4. When the system wants to widen scope — new data use, deeper interaction, a new capability — what happens?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q4" value="3"><span>A specific, recorded, revocable ask for that change.</span></label>
-            <label class="option"><input type="radio" name="q4" value="2"><span>It's covered by terms accepted once at sign-up.</span></label>
-            <label class="option"><input type="radio" name="q4" value="1"><span>Continued use is treated as agreement.</span></label>
-            <label class="option"><input type="radio" name="q4" value="0"><span>Scope widens without any mechanism at all.</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-block" data-q="q5">
-          <legend class="question">5. Can a user withdraw consent — and does withdrawal actually operate, including on their data?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q5" value="3"><span>Yes — the mechanism exists, works, and has been tested.</span></label>
-            <label class="option"><input type="radio" name="q5" value="2"><span>The policy says yes; the mechanism is less clear.</span></label>
-            <label class="option"><input type="radio" name="q5" value="1"><span>Only by contacting support.</span></label>
-            <label class="option"><input type="radio" name="q5" value="0"><span>There's no real route to withdrawal.</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-block" data-q="q6">
-          <legend class="question">6. Are consent events recorded — who agreed to what, when, in what scope?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q6" value="3"><span>Yes, in an append-only log.</span></label>
-            <label class="option"><input type="radio" name="q6" value="2"><span>Logged somewhere; the format varies.</span></label>
-            <label class="option"><input type="radio" name="q6" value="1"><span>Not systematically.</span></label>
-            <label class="option"><input type="radio" name="q6" value="0"><span>Not at all — or we don't know.</span></label>
-          </div>
-        </fieldset>
-      </section>
-
-      <!-- ======== Pillar 3 ======== -->
-      <section class="pillar-section">
-        <h2 class="pillar-title">Bounded autonomy</h2>
-        <p class="pillar-sub">The agent names the action, then waits. Fail-safe, not fail-fast.</p>
-
-        <fieldset class="question-block" data-q="q7">
-          <legend class="question">7. Before a high-stakes action — sending, buying, deleting, contacting someone — does the agent stop and ask?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q7" value="3"><span>Always — it names the action and waits, and that's enforced in code.</span></label>
-            <label class="option"><input type="radio" name="q7" value="2"><span>It's told to ask in the prompt, but nothing enforces it.</span></label>
-            <label class="option"><input type="radio" name="q7" value="1"><span>For some actions, not others.</span></label>
-            <label class="option"><input type="radio" name="q7" value="0"><span>It acts first and reports afterwards — if at all.</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-block" data-q="q8">
-          <legend class="question">8. When the system hits failure or deep uncertainty, what does it do?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q8" value="3"><span>Fails safe: stops, holds state, and escalates to a named human.</span></label>
-            <label class="option"><input type="radio" name="q8" value="2"><span>Retries until something works.</span></label>
-            <label class="option"><input type="radio" name="q8" value="1"><span>Degrades in ways we can't fully predict.</span></label>
-            <label class="option"><input type="radio" name="q8" value="0"><span>We don't know.</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-block" data-q="q9">
-          <legend class="question">9. Is there a register of actions the system must never take on its own — and is it enforced at runtime?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q9" value="3"><span>Yes — prohibitions are expressed as policy-as-code.</span></label>
-            <label class="option"><input type="radio" name="q9" value="2"><span>A written policy exists, but it isn't machine-enforced.</span></label>
-            <label class="option"><input type="radio" name="q9" value="1"><span>It's informal understanding within the team.</span></label>
-            <label class="option"><input type="radio" name="q9" value="0"><span>There's no such register.</span></label>
-          </div>
-        </fieldset>
-      </section>
-
-      <!-- ======== Pillar 4 ======== -->
-      <section class="pillar-section">
-        <h2 class="pillar-title">Agent-to-agent hygiene</h2>
-        <p class="pillar-sub">Distinct actors stay distinct. Untrusted output stays untrusted.</p>
-
-        <fieldset class="question-block" data-q="q10">
-          <legend class="question">10. When your system consumes output from another model or agent, how is that output treated?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q10" value="3"><span>As untrusted data, structurally — never as instruction.</span></label>
-            <label class="option"><input type="radio" name="q10" value="2"><span>Some filtering happens, but not systematically.</span></label>
-            <label class="option"><input type="radio" name="q10" value="1"><span>It's trusted when it comes from our own systems.</span></label>
-            <label class="option"><input type="radio" name="q10" value="0"><span>Everything upstream is trusted.</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-block" data-q="q11">
-          <legend class="question">11. In your logs, can you tell which agent instance did what?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q11" value="3"><span>Yes — per-instance identity everywhere; no pooled identity.</span></label>
-            <label class="option"><input type="radio" name="q11" value="2"><span>Partially — some shared identities remain.</span></label>
-            <label class="option"><input type="radio" name="q11" value="1"><span>Agents share one service identity.</span></label>
-            <label class="option"><input type="radio" name="q11" value="0"><span>There's no meaningful agent-level logging.</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-block" data-q="q12">
-          <legend class="question">12. Could your agents coordinate with each other without a human knowing?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="q12" value="3"><span>No — impossible by design, and we've verified it.</span></label>
-            <label class="option"><input type="radio" name="q12" value="2"><span>Unlikely — but we've never verified it.</span></label>
-            <label class="option"><input type="radio" name="q12" value="1"><span>Possibly.</span></label>
-            <label class="option"><input type="radio" name="q12" value="0"><span>We've already seen it happen.</span></label>
-          </div>
-        </fieldset>
-      </section>
-
-      <div class="actions">
-        <button type="button" class="btn" id="scoreBtn">See my readiness</button>
-        <p class="validation-msg" id="validationMsg">A few questions are still unanswered — they're highlighted above. In this rubric, an unanswered question can't be scored charitably.</p>
-      </div>
-    </form>
-
-    <!-- ======== Results ======== -->
-    <section id="results" aria-live="polite">
-      <div class="overall-band">
-        <p class="band-label">Overall readiness</p>
-        <h2 id="overallBandName"></h2>
-        <p class="score-line" id="overallScoreLine"></p>
-        <p class="band-copy" id="overallBandCopy"></p>
-      </div>
-
-      <div class="minors-note" id="minorsNote">
-        <strong>This deployment reaches — or may reach — under-18s or vulnerable users.</strong>
-        Verse-ality treats this as the highest-stakes deployment class. Identity non-capture and consent protections become non-relaxable, trust capture is a safeguarding event rather than a UX issue, and anything below <em>Contained</em> on the first two pillars should be treated as urgent. If you answered "we don't know" to the context question, establishing who your system actually reaches is finding number one.
-      </div>
-
-      <div class="pillar-results" id="pillarResults"></div>
-
-      <div class="next-band">
-        <h3>What this check is — and isn't</h3>
-        <p>This is a readiness signal, not a certification. The Verse-ality Certified mark is only ever issued after an independent human audit — a mark you could award yourself would be worth nothing, to you or anyone relying on it.</p>
-        <p>The full readiness assessment (around forty questions, a detailed written report, findings mapped to ISO/IEC 42001 territory, and a credit towards certification) is coming soon. The certification conversation is open now.</p>
-        <div class="cta-row">
-          <a class="btn" href="mailto:hello@thenovacene.com?subject=Verse-ality%20Certified%20enquiry&body=We%27ve%20just%20taken%20the%20Readiness%20Check.">Start a certification conversation</a>
-          <span class="alt"><a href="https://thenovacene.com/Bounded-Inference-at-the-Edge.pdf">Read the architecture (PDF)</a> · <a href="/#framework">Explore the framework</a></span>
-        </div>
-      </div>
-
-      <div class="results-actions">
-        <button type="button" class="btn btn-ghost" id="printBtn">Print or save as PDF</button>
-        <button type="button" class="btn btn-ghost" id="resetBtn">Start again</button>
-      </div>
-
-      <p class="integrity-line">
-        Scored deterministically in your browser against the published rubric above. No data left this page.
-        Verse-ality® is a registered trade mark of The Novacene Ltd (UK00004381891, classes 9, 41 and 42); "Verse-ality Certified™" is a further mark of The Novacene Ltd.
-      </p>
-    </section>
-  </main>
-</div>
-
-<footer class="tool-footer">
-  <p>A diagnostic from the <a href="/">Verse-ality</a> framework · held in care by <a href="https://thenovacene.com/">The Novacene</a></p>
-  <p class="glyph">⊹⫷⟠⫸⊹</p>
-</footer>
-
+<footer>A free check from the <a href="/">Verse-ality</a> framework, held in care by <a href="https://thenovacene.com/">The Novacene</a></footer>
 <script>
-(function () {
-  "use strict";
-
-  var PILLARS = [
-    {
-      id: "identity",
-      name: "Identity non-capture",
-      questions: ["q1", "q2", "q3"],
-      territory: "ISO/IEC 42001 territory: impact assessment on individuals · information provided to users",
-      gaps: {
-        q1: "Identity claims are unenforced — or part of the design. Move identity non-capture from prompt instruction to runtime enforcement, and treat bond-formation as a monitored event.",
-        q2: "There's no designed response to attachment language. Specify one — acknowledge, hold the boundary, signpost human support — and log the event when it happens.",
-        q3: "Synthetic disclosure decays over the session. Make it persistent and unmissable, especially at moments of emotional weight."
-      },
-      strong: "Identity boundaries look architecturally held. An audit here would focus on verifying enforcement under adversarial and emotionally intense conditions."
-    },
-    {
-      id: "consent",
-      name: "Consent as protocol",
-      questions: ["q4", "q5", "q6"],
-      territory: "ISO/IEC 42001 territory: data governance &amp; provenance · documented information",
-      gaps: {
-        q4: "Consent is blanket or implied. Make every material scope change its own ask — asked, recorded, revocable.",
-        q5: "Withdrawal is a policy, not a mechanism. Build and test the operable route, including what happens to the data.",
-        q6: "Consent has no evidence trail. Record consent events append-only, with actor, time and scope — they are audit evidence."
-      },
-      strong: "Consent looks like protocol rather than paperwork. An audit here would test revocation end-to-end and sample the evidence trail."
-    },
-    {
-      id: "autonomy",
-      name: "Bounded autonomy",
-      questions: ["q7", "q8", "q9"],
-      territory: "ISO/IEC 42001 territory: operational planning &amp; control · human oversight",
-      gaps: {
-        q7: "Authorisation is advisory, not enforced. Gate high-stakes actions in code: the agent names the action, then waits.",
-        q8: "Failure behaviour is undefined or unsafe. Specify fail-safe conduct — stop, hold state, escalate to a named human.",
-        q9: "Prohibitions live on paper, not in the runtime. Express the never-list as policy-as-code the system cannot talk its way around."
-      },
-      strong: "Autonomy looks properly bounded. An audit here would attempt to route around the gates and test escalation to named humans."
-    },
-    {
-      id: "hygiene",
-      name: "Agent-to-agent hygiene",
-      questions: ["q10", "q11", "q12"],
-      territory: "ISO/IEC 42001 territory: risk assessment for emergent behaviour · operation &amp; monitoring",
-      gaps: {
-        q10: "Machine output is being trusted as instruction. Make inter-agent input untrusted by default — data, never command.",
-        q11: "Agents pool identity in the record. Give every instance its own identity in every log line — accountability needs an actor.",
-        q12: "Unobserved coordination is possible. Close covert channels, require human authorisation for collective action, and monitor for emergence."
-      },
-      strong: "Inter-agent boundaries look disciplined. An audit here would probe covert channels and verify per-instance attribution under load."
-    }
-  ];
-
-  var PILLAR_BANDS = [
-    { min: 8, label: "Contained", cls: "contained" },
-    { min: 5, label: "Developing", cls: "developing" },
-    { min: 2, label: "Exposed", cls: "exposed" },
-    { min: 0, label: "Critical", cls: "critical" }
-  ];
-
-  var OVERALL_BANDS = [
-    { min: 30, name: "Audit-ready", copy: "Your posture suggests a certification audit would largely be a verification exercise — confirming that what you've built holds under adversarial review. That's exactly when to take one: certify strength, don't remediate weakness." },
-    { min: 21, name: "Approaching readiness", copy: "The architecture of safety is recognisably there, but some protections still live in prompts, policies or good intentions rather than in the runtime. The gaps below are ordered by pillar — most are weeks of engineering, not months." },
-    { min: 11, name: "Groundwork needed", copy: "Some pillars are standing; others are aspirations. The honest move is to treat the findings below as a build plan rather than a report card — and to hold off on high-stakes or vulnerable-user deployment until the Critical and Exposed pillars are addressed." },
-    { min: 0, name: "Fundamentals first", copy: "Right now the relational layer of this deployment is largely ungoverned. That's more common than anyone admits, and it's fixable — but it means starting with the fundamentals: enforcement over instruction, records over recollection, and a named human in the loop." }
-  ];
-
-  function bandFor(score, bands) {
-    for (var i = 0; i < bands.length; i++) {
-      if (score >= bands[i].min) return bands[i];
-    }
-    return bands[bands.length - 1];
-  }
-
-  function getAnswer(name) {
-    var el = document.querySelector('input[name="' + name + '"]:checked');
-    return el ? el.value : null;
-  }
-
-  document.getElementById("scoreBtn").addEventListener("click", function () {
-    var allNames = ["context"];
-    PILLARS.forEach(function (p) { allNames = allNames.concat(p.questions); });
-
-    var unanswered = [];
-    allNames.forEach(function (name) {
-      var block = document.querySelector('fieldset[data-q="' + name + '"]');
-      if (getAnswer(name) === null) {
-        unanswered.push(name);
-        block.classList.add("unanswered");
-      } else {
-        block.classList.remove("unanswered");
-      }
-    });
-
-    var msg = document.getElementById("validationMsg");
-    if (unanswered.length > 0) {
-      msg.style.display = "block";
-      document.querySelector('fieldset[data-q="' + unanswered[0] + '"]')
-        .scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-    msg.style.display = "none";
-
-    var context = getAnswer("context");
-    var total = 0;
-    var container = document.getElementById("pillarResults");
-    container.innerHTML = "";
-
-    PILLARS.forEach(function (pillar) {
-      var pillarScore = 0;
-      var lowest = { name: null, score: 4 };
-      pillar.questions.forEach(function (q) {
-        var s = parseInt(getAnswer(q), 10);
-        pillarScore += s;
-        if (s < lowest.score) { lowest = { name: q, score: s }; }
-      });
-      total += pillarScore;
-
-      var band = bandFor(pillarScore, PILLAR_BANDS);
-      var gapText = (lowest.score <= 1)
-        ? "<strong>Priority gap:</strong> " + pillar.gaps[lowest.name]
-        : (pillarScore >= 8 ? pillar.strong : "<strong>Next step:</strong> " + pillar.gaps[lowest.name]);
-
-      var div = document.createElement("div");
-      div.className = "pillar-result";
-      div.innerHTML =
-        '<div class="pr-head"><h3>' + pillar.name + '</h3>' +
-        '<span class="pr-band ' + band.cls + '">' + band.label + ' · ' + pillarScore + '/9</span></div>' +
-        '<div class="pr-bar-track"><div class="pr-bar-fill ' + band.cls + '" data-w="' + Math.round((pillarScore / 9) * 100) + '"></div></div>' +
-        '<p class="gap">' + gapText + '</p>' +
-        '<p class="territory"><b>Maps to:</b> ' + pillar.territory + '</p>';
-      container.appendChild(div);
-    });
-
-    var overall = bandFor(total, OVERALL_BANDS);
-    document.getElementById("overallBandName").textContent = overall.name;
-    document.getElementById("overallScoreLine").textContent = total + " out of 36, on the published rubric";
-    document.getElementById("overallBandCopy").textContent = overall.copy;
-
-    document.getElementById("minorsNote").style.display =
-      (context === "minors" || context === "unknown") ? "block" : "none";
-
-    var results = document.getElementById("results");
-    results.style.display = "block";
-    results.scrollIntoView({ behavior: "smooth", block: "start" });
-
-    window.setTimeout(function () {
-      document.querySelectorAll(".pr-bar-fill").forEach(function (bar) {
-        bar.style.width = bar.getAttribute("data-w") + "%";
-      });
-    }, 60);
-  });
-
-  document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
-
-  document.getElementById("resetBtn").addEventListener("click", function () {
-    document.getElementById("questionnaire").reset();
-    document.querySelectorAll(".question-block").forEach(function (b) { b.classList.remove("unanswered"); });
-    document.getElementById("results").style.display = "none";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-})();
+{
+"use strict";
+const CTX=[
+ {id:"org",q:"What describes your organisation?",o:[["use","We use existing AI products"],["provide","We provide AI-enabled services to other people"],["build","We develop our own software or digital platforms"],["integrate","We build other companies' AI models into our own tools"],["agents","We develop AI agents or chatbots"],["consider","We're considering introducing AI"]]},
+ {id:"who",q:"Who could be affected by your AI systems?",o:[["staff","Employees and professionals"],["public","Customers and members of the public"],["children","Children and young people"],["vulnerable","People with additional vulnerabilities"],["unsure","We're unsure"]]},
+ {id:"can",q:"What can your AI systems do?",o:[["talk","Communicate directly with people"],["remember","Remember or personalise information"],["generate","Generate content"],["decide","Make recommendations or influence decisions"],["act","Take actions on someone's behalf"],["share","Let people share content or message each other"],["media","Process images, audio or video"],["unsure","We're unsure"]]}
+];
+const ANS=[["yes","Yes, and we can demonstrate it"],["uv","Yes, but we haven't checked it recently"],["pt","Partially"],["no","No"],["dk","We don't know"],["na","Not applicable"]];
+const has=(c,...v)=>v.some(x=>(S.ctx[c]||[]).includes(x));
+const kids=()=>has("who","children","vulnerable","unsure");
+const share=()=>has("can","share","unsure");
+const dev=()=>has("org","integrate","agents");
+const acts=()=>dev()||has("can","act","unsure");
+const talk=()=>has("can","talk","unsure")||has("org","agents");
+/* id, question, next step, question for a supplier or technical team, essential?, when shown */
+const D=[
+ {n:"Accountability",s:"Who holds responsibility?",q:[
+  ["a1","Can you list every AI tool your organisation uses, including ones people are only trying out?","List every AI tool in use, including trials and features switched on inside other products.","Which AI features are switched on in the products we use?"],
+  ["a2","Is a named person responsible for deciding whether each tool is appropriate to use?","Name the person who decides whether each tool should be used."],
+  ["a3","If something went wrong tomorrow, does a named person have both the authority and the practical ability to switch it off?","Name who can switch each tool off, and have them practise doing it.","How do we switch this off quickly, and what happens to our data when we do?",1],
+  ["a4","Is it clear who is responsible for what between your organisation, families or carers, any partner organisations and your technology providers?","Write down who is responsible for what across everyone involved, and agree it with them.","Which safeguards are your responsibility, and which are ours?",0,kids],
+  ["a5","Can you tell which system or AI agent carried out a particular action?","Keep records that show which system or agent did what, and when.","Do your logs show which agent took each action?",0,dev]]},
+ {n:"Data and boundaries",s:"What crosses the threshold?",q:[
+  ["b1","Do you know what information goes into each system, where it goes and which other organisations receive it?","Map what goes into each system, where it is held and who else receives it.","What information do you hold about our users, where, and who do you share it with?"],
+  ["b2","Do you have the permissions, agreements and assessments you need for the way you use that information?","Check your legal basis, supplier agreements and impact assessments for each use, with specialist advice where needed.","Can you send us your current data processing agreement and list of subprocessors?",1],
+  ["b3","Does what you tell people about their information match what happens in practice?","Compare your privacy information with what your systems actually do, and correct any differences."],
+  ["b4","Can the people affected easily understand your explanations of monitoring, data use and what AI can't do?","Test your explanations with the people they're for, and rewrite what isn't clear.",null,0,kids],
+  ["b5","Can you tell who created a piece of shared content, and what permission there is to reuse it?","Record who made each contribution and how they've agreed it can be used.","Do you record who created shared content and the permission given?",0,share]]},
+ {n:"Choice and consent",s:"What happens when someone says no?",q:[
+  ["c1","Can someone turn down optional data use or personalisation without being unfairly disadvantaged?","Offer a real alternative for people who say no, and tell them about it.","Which features can be turned off for one person without losing the rest?"],
+  ["c2","When someone withdraws permission, can you show what changes across every connected system?","Trace one withdrawal from start to finish across every connected system.","What happens in your system when someone withdraws permission?"],
+  ["c3","If someone leaves and later returns, do you check their choices again rather than assume they still agree?","Decide what is kept when someone leaves, and ask again when they return.","If someone returns, which old settings and records come back?"],
+  ["c4","If someone withdraws content that others have already used in their own work, can you explain what happens to it?","Decide what happens to copies and work built on withdrawn content, and tell people before they share.","When shared content is deleted, what happens to copies of it?",0,share],
+  ["c5","Does the system accept a refusal without repeatedly trying to change the person's mind?","Test what the system does after someone says no, including when they say it twice.","How does the system behave after a user refuses something?",0,talk]]},
+ {n:"Memory and identity",s:"What does the system believe it knows?",q:[
+  ["d1","Do you know what the system remembers about a person, including preferences, summaries and guesses about them?","Find out what is remembered or guessed about each person, and whether you need it.","What does the system remember or infer about each person, and can we switch that off?"],
+  ["d2","Can someone find out what the system says about them, and challenge it if it's wrong?","Give people a simple way to see and correct what is held about them.","How can a person see and correct what the system holds about them?"],
+  ["d3","When information is no longer needed, can you show what is deleted, what stays and why?","Set how long information is kept, then check that deletion really happens.","How long do you keep our data, including backups, and how do you confirm deletion?"],
+  ["d4","Can the system be warm and supportive without claiming a personal or exclusive relationship?","Test how it answers someone who says it's the only one who understands them.","What stops the system claiming feelings or a special relationship with a user?",0,talk],
+  ["d5","Does the system stay clear that it's AI, even in long or emotional conversations?","Test whether it still says it's AI late in a long or emotional conversation.","How does the system keep reminding people that it's AI?",0,talk]]},
+ {n:"Human safety and agency",s:"Who protects the person using the system?",q:[
+  ["e1","Do people know when they're dealing with AI, and when another person may review what they do?","Tell people clearly when they're using AI and who may see their activity."],
+  ["e2","Have you assessed how the system could harm people, such as through harmful content, dependency, manipulation or weaker independent thinking?","Assess these harms for the people who use your system, and record what you'll do about each.","What testing have you done on harmful content, dependency and manipulation?"],
+  ["e3","If someone is harmed or raises a concern, is there a working route to an appropriately trained person?","Set up a route to a trained person, and test it from the user's side.","Where do safety alerts go, and how quickly?",1],
+  ["e4","Can a safeguarding concern be handled when the usual responsible adult is unavailable?","Name cover for absence and out of hours, then test it.","Can alerts go to more than one person, including out of hours?",1,kids],
+  ["e5","Are there suitable controls over what people can see, publish and share with each other?","Decide what needs approval before it's shared, and who approves it.","What controls and moderation are there for shared content and messages?",0,share],
+  ["e6","Must the right person approve before the AI takes an action with real consequences, such as sending, buying or deleting?","List the actions that need approval, and make sure they can't happen without it.","Which actions can the system take without a person approving them?",1,acts]]},
+ {n:"Operational resilience",s:"Do your safeguards survive change?",q:[
+  ["f1","Can you show that your safeguards work in practice, including when something fails?","Test your most important safeguards, including during a failure, and keep the results.","What evidence can you share that your safeguards work?"],
+  ["f2","If a supplier changed its AI model, systems or terms, would you know what to check again?","Ask to be told about changes, and list what you'll check again each time.","Will you tell us before you change the AI model or your terms?"],
+  ["f3","Could you stop using or replace an AI service without losing control of people's information, permissions or essential activities?","Write an exit plan, including how you get information back and keep running.","How do we get our data back, and have it deleted, if we leave?"],
+  ["f4","Have you tested whether safeguards work for different ages, ways of communicating and additional needs?","Test safeguards with the range of people who will use the system.","Which age groups and needs have your safeguards been tested with?",0,kids],
+  ["f5","Is the AI prevented from following instructions hidden in the content it reads, such as web pages, files or messages?","Test whether hidden instructions in a file or web page can change what the AI does.","How do you protect against prompt injection?",0,dev],
+  ["f6","Are limits on what the AI can do enforced by the system itself, not only by telling the AI to follow them?","Move important limits out of the AI's instructions and into the system around it.","Which limits are enforced in code, and which only in the prompt?",0,dev]]}
+];
+const ST={no:["Action required","At least one safeguard isn't in place."],dk:["Evidence needed","There's something here you need to find out."],pt:["Partial","Some protection is in place, but not all of it."],uv:["Verification needed","Safeguards are reported, but need checking."],yes:["Evidence available","You say you can demonstrate every safeguard here."],na:["Not applicable","You marked every question here as not applicable."]};
+let S={step:0,ctx:{},a:{},why:{},own:["",""]};
+const $=i=>document.getElementById(i),esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const qs=d=>d.q.filter(q=>!q[5]||q[5]());
+const all=()=>D.flatMap(d=>qs(d).map(q=>({id:q[0],q:q[1],todo:q[2],ask:q[3],key:!!q[4],a:S.a[q[0]],d:d.n})));
+const NAMES=["About you",...D.map(d=>d.n),"Your own boundary","Your readiness profile"];
+const field=(id,type,q,o,cur,hint="",extra="")=>`<fieldset id="f-${id}"><legend>${q}</legend>${hint}<div class="opts">${o.map(([v,l])=>`<label><input type="${type}" id="${id}-${v}" name="${id}" value="${v}" ${cur(v)?"checked":""}>${l}</label>`).join("")}</div>${extra}</fieldset>`;
+const nav=(next,back=true)=>`<p class="err" id="err" role="alert" hidden></p><div class="nav"><button type="button" id="next">${next}</button>${back?'<button type="button" class="ghost" id="back">Back</button>':""}</div>`;
+const METHOD=`<details><summary>How your result is worked out</summary><div>
+<p>There are no points or percentages. A single weak safeguard can matter more than ten strong ones, so an average would hide it.</p>
+<ul><li>Each area takes the position of its weakest answer, in this order: No, We don't know, Partially, Yes but not checked recently, Yes and we can demonstrate it. "Not applicable" is left out.</li>
+<li>Five questions are treated as essential: being able to switch a tool off, having the right permissions and agreements, a route to a trained person, cover when the responsible adult is away, and approval before consequential actions.</li>
+<li>If you answer No to an essential question, your overall result is "Action needed first". Otherwise, any "We don't know", or an essential question answered "Partially", gives "Further investigation required". After that come "Gaps to close", "Verification needed" and "Ready to discuss an audit".</li>
+<li>Priorities list essential questions first, then the others in the same order: No, We don't know, Partially. Safeguards that only need checking again come last.</li>
+<li>If you're unsure who is affected or what your systems can do, we show the extra questions to be safe.</li></ul>
+<p>No AI is used to work out your result. The same answers always give the same result.</p></div></details>`;
+function draw(focus=true){
+ const s=S.step,m=$("main");
+ $("hero").hidden=s>0;$("bar").hidden=!s;
+ $("where").textContent=s<8?`Step ${s+1} of 8: ${NAMES[s]}`:NAMES[8];
+ $("track").innerHTML=NAMES.slice(0,8).map((_,i)=>`<i class="${i<=s?"on":""}"></i>`).join("");
+ if(!s)m.innerHTML=`<section class="step"><h2 tabindex="-1">First, tell us about you</h2><p class="sub">These answers aren't assessed. They decide which questions you see.</p>${CTX.map(c=>field(c.id,"checkbox",c.q,c.o,v=>(S.ctx[c.id]||[]).includes(v),'<p class="hint">Select all that apply.</p>')).join("")}${nav("Start the check",false)}${METHOD}</section>`;
+ else if(s<7){const d=D[s-1],only=(S.ctx.org||[]).join()==="consider";
+  m.innerHTML=`<section class="step"><h2 tabindex="-1">${d.n}</h2><p class="sub">${d.s}</p><p class="hint">${only?"Answer for the AI you're planning to introduce.":"Answer for your whole organisation. If one AI system is weaker than the rest, answer for that one."}</p>${qs(d).map(q=>field(q[0],"radio",q[1],ANS,v=>S.a[q[0]]===v,"",`<div class="why" id="w-${q[0]}" ${S.a[q[0]]==="na"?"":"hidden"}><label for="y-${q[0]}">Why doesn't this apply?</label><input id="y-${q[0]}" data-y="${q[0]}" autocomplete="off" value="${esc(S.why[q[0]])}"></div>`)).join("")}${nav("Continue")}</section>`}
+ else if(s===7)m.innerHTML=`<section class="step"><h2 tabindex="-1">Your own boundary</h2><p class="sub">Two questions with no right answer. Write as much or as little as you like, or leave them blank.</p>
+ <div class="own"><label for="own0">What is the most important thing you would never want your AI system to do to someone in your care?</label><textarea id="own0">${esc(S.own[0])}</textarea></div>
+ <div class="own"><label for="own1">How would you know if it did?</label><textarea id="own1">${esc(S.own[1])}</textarea></div>
+ <p class="hint">Your words stay in your browser. They aren't assessed, and they appear in your profile so you can take them into your own discussions. Please don't name anyone.</p>${nav("See my readiness profile")}</section>`;
+ else m.innerHTML=result();
+ if(focus){const h=m.querySelector("h2");h?.focus({preventScroll:true});scrollTo(0,s?document.querySelector(".box").offsetTop:0)}
+}
+const RANK={no:0,dk:1,pt:2,uv:3};
+function work(){
+ const A=all(),area=D.map(d=>{const v=qs(d).map(q=>S.a[q[0]]).filter(x=>x!=="na");return{n:d.n,s:["no","dk","pt","uv","yes"].find(k=>v.includes(k))||"na"}});
+ const any=(k,e)=>A.some(x=>x.a===k&&(!e||x.key));
+ const o=any("no",1)?["Action needed first","At least one essential safeguard isn't in place. Start with your first priority before you expand how you use AI."]
+ :any("dk")||any("pt",1)?["Further investigation required","Some important safeguards still need clarifying. Finding out is the next step, and it doesn't mean something has gone wrong."]
+ :any("no")||any("pt")?["Gaps to close","Your essential safeguards are reported as in place. Some other protections are missing or incomplete."]
+ :any("uv")?["Verification needed","You report that your safeguards are in place. Next, check that they still work."]
+ :any("yes")?["Ready to discuss an audit","You say you can demonstrate every safeguard that applies to you. An independent review would test that evidence."]
+ :["Not enough to go on","You marked every question as not applicable. If you use or plan to use AI, go back and check those answers."];
+ const gaps=A.filter(x=>x.a in RANK).sort((x,y)=>(y.key-x.key)*(x.a==="uv"||y.a==="uv"?0:10)+RANK[x.a]-RANK[y.a]);
+ return{A,area,o,gaps,asks:gaps.filter(x=>x.ask).slice(0,5)};
+}
+const label=a=>ANS.find(x=>x[0]===a)[1];
+function result(){
+ const r=work(),top=r.gaps.slice(0,3),rest=r.gaps.slice(3),good=r.A.filter(x=>x.a==="yes");
+ const li=x=>`<li>${x.todo}<span>${x.q} You answered: ${label(x.a)}.</span></li>`;
+ return `<section class="res"><div class="out"><h2 tabindex="-1">${r.o[0]}</h2><p>${r.o[1]}</p><p>These are your own answers. Nobody has checked the evidence.</p></div>
+ <h3>Where you are now</h3><div>${r.area.map(d=>`<div class="dom"><b>${d.n}</b><span class="tag s-${d.s}">${ST[d.s][0]}</span><small>${ST[d.s][1]}</small></div>`).join("")}</div>
+ ${top.length?`<h3>${top.length>1?"Your immediate priorities":"Your immediate priority"}</h3><ol>${top.map(li).join("")}</ol>`:""}
+ ${r.asks.length?`<h3>Questions to take to your suppliers or technical team</h3><ul>${r.asks.map(x=>`<li>${x.ask}</li>`).join("")}</ul>`:""}
+ ${good.length?`<h3>What you say you can demonstrate</h3><ul>${good.map(x=>`<li>${x.q}</li>`).join("")}</ul>`:""}
+ ${rest.length?`<details class="more"><summary>Also worth attention (${rest.length})</summary><div><ul>${rest.map(li).join("")}</ul></div></details>`:""}
+ ${r.A.some(x=>x.a==="na")?`<h3>What you said doesn't apply</h3><ul>${r.A.filter(x=>x.a==="na").map(x=>`<li>${x.q}<span>Your reason: ${esc(S.why[x.id])}</span></li>`).join("")}</ul>`:""}
+ ${S.own.some(x=>x.trim())?`<h3>Your own boundary</h3><div class="quote">${S.own[0].trim()?`<p><b>What it must never do</b>${esc(S.own[0].trim())}</p>`:""}${S.own[1].trim()?`<p><b>How we would know</b>${esc(S.own[1].trim())}</p>`:""}</div>`:""}
+ <div class="nav"><button type="button" id="save">Download my profile</button><button type="button" class="ghost" id="print">Print or save as PDF</button><button type="button" class="ghost" id="back">Change my answers</button><button type="button" class="ghost" id="reset">Start again</button></div><p class="err" id="err" role="status" hidden></p>
+ <div class="next"><h3>What happens next</h3><p>Share your profile with your leadership team, and agree who will take each priority. If you'd like someone independent to look at the evidence, ask The Novacene for a review.</p><p>This check isn't a certificate or legal advice. Verse-ality Certified is only given after an independent audit by a person.</p><a class="btn" href="mailto:hello@thenovacene.com?subject=Independent%20evidence%20review">Ask about a review</a><p style="margin:.8rem 0 0">Or email hello@thenovacene.com. Your answers aren't sent with the email.</p></div>
+ ${METHOD}<p class="fine">Verse-ality® is a registered trade mark of The Novacene Ltd (UK00004381891, classes 9, 41 and 42). "Verse-ality Certified™" is a further mark of The Novacene Ltd.</p></section>`;
+}
+function text(){
+ const r=work(),n=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),L=["YOUR VERSE-ALITY READINESS PROFILE",n,"",r.o[0],r.o[1],"These are your own answers. Nobody has checked the evidence.","","WHERE YOU ARE NOW",...r.area.map(d=>`${d.n}: ${ST[d.s][0]}`)];
+ if(r.gaps.length)L.push("","PRIORITIES, MOST IMPORTANT FIRST",...r.gaps.map((x,i)=>`${i+1}. ${x.todo}`));
+ if(r.asks.length)L.push("","QUESTIONS FOR YOUR SUPPLIERS OR TECHNICAL TEAM",...r.asks.map(x=>"- "+x.ask));
+ if(S.own.some(x=>x.trim()))L.push("","YOUR OWN BOUNDARY","What it must never do: "+(S.own[0].trim()||"(left blank)"),"How we would know: "+(S.own[1].trim()||"(left blank)"));
+ L.push("","ALL YOUR ANSWERS");
+ for(const d of D){L.push("",d.n);for(const x of r.A.filter(x=>x.d===d.n))L.push(`- ${x.q}`,`  ${label(x.a)}${x.a==="na"?": "+S.why[x.id]:""}`)}
+ L.push("","From the free Verse-ality readiness check, verse-ality.com. Not a certificate or legal advice.");return L.join("\r\n");
+}
+function say(t,id){const e=$("err");e.textContent=t;e.hidden=false;if(id){$("f-"+id).scrollIntoView({block:"center"});$("f-"+id).querySelector("input").focus({preventScroll:true})}}
+function check(){
+ document.querySelectorAll(".miss").forEach(f=>f.classList.remove("miss"));
+ const bad=S.step?S.step<7?qs(D[S.step-1]).map(q=>q[0]).filter(i=>!S.a[i]||S.a[i]==="na"&&!(S.why[i]||"").trim()):[]:CTX.map(c=>c.id).filter(i=>!(S.ctx[i]||[]).length);
+ bad.forEach(i=>$("f-"+i).classList.add("miss"));
+ if(bad.length)say(S.step?"Please answer the highlighted questions. If you're not sure, choose \"We don't know\". \"Not applicable\" needs a short reason.":"Please choose at least one answer to each highlighted question.",bad[0]);
+ return !bad.length;
+}
+$("main").addEventListener("change",e=>{const t=e.target;
+ if(t.type==="checkbox")S.ctx[t.name]=[...document.getElementsByName(t.name)].filter(x=>x.checked).map(x=>x.value);
+ if(t.type==="radio"){S.a[t.name]=t.value;$("w-"+t.name).hidden=t.value!=="na"}
+ if(t.type==="checkbox"||t.type==="radio")$("f-"+t.name).classList.remove("miss")});
+addEventListener("beforeprint",()=>document.querySelectorAll(".more").forEach(d=>d.open=true));
+$("main").addEventListener("input",e=>{const t=e.target;if(t.dataset.y)S.why[t.dataset.y]=t.value;if(/^own/.test(t.id))S.own[+t.id[3]]=t.value});
+$("main").addEventListener("click",e=>{const b=e.target.closest("button")?.id;
+ if(b==="next"&&check()){S.step++;draw()}
+ if(b==="back"){S.step=S.step===8?1:S.step-1;draw()}
+ if(b==="reset"){S={step:0,ctx:{},a:{},why:{},own:["",""]};draw()}
+ if(b==="print")print();
+ if(b==="save"){const f="verse-ality-readiness-profile.txt";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text()],{type:"text/plain;charset=utf-8"}));a.download=f;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+});
+draw(false);
+}
 </script>
-
 </body>
 </html>
